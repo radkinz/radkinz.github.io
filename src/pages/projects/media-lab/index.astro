@@ -1,5 +1,6 @@
 ---
 import Layout from "../../../components/Layout.astro";
+import Clip from "../../../components/Clip.astro";
 const BASE = import.meta.env.BASE_URL;
 
 // Edit these strings later
@@ -47,7 +48,9 @@ gallery: [
         <div class="gallery-track">
           {project.gallery.map((item) => (
             <div class={`gallery-slide ${item.mode === "contain" ? "is-poster" : ""}`}>
-                <img src={item.src} alt="" loading="lazy" />
+                {item.src.endsWith(".gif")
+                  ? <Clip src={item.src.slice(0, -4)} />
+                  : <img src={item.src} alt="" loading="lazy" />}
             </div>
             ))}
 

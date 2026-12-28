@@ -1,0 +1,23 @@
+---
+// Looping silent clip (replaces GIFs). `src` is the path without extension:
+// expects `${src}.mp4` and a first-frame poster `${src}.jpg` next to it.
+const { src, alt = "", class: cls = "", width, height } = Astro.props;
+---
+<video data-clip class={cls} src={src + ".mp4"} poster={src + ".jpg"} width={width} height={height}
+  muted loop playsinline preload="none" role={alt ? "img" : undefined} aria-label={alt || undefined}
+  aria-hidden={alt ? undefined : "true"}></video>
+<script>
+  // Play clips only while on screen; with reduced motion, the poster stays.
+  const clips = document.querySelectorAll<HTMLVideoElement>("video[data-clip]");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { rootMargin: "200px" });
+    clips.forEach((v) => io.observe(v));
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../../../components/Layout.astro";
+import Clip from "../../../components/Clip.astro";
 const BASE = import.meta.env.BASE_URL;
 
 // Edit these strings later
@@ -44,7 +45,9 @@ gallery: [
         <div class="gallery-track">
           {project.gallery.map((item) => (
             <div class={`gallery-slide ${item.mode === "contain" ? "is-poster" : ""}`}>
-                <img src={item.src} alt="" loading="lazy" />
+                {item.src.endsWith(".gif")
+                  ? <Clip src={item.src.slice(0, -4)} />
+                  : <img src={item.src} alt="" loading="lazy" />}
             </div>
             ))}
 
@@ -141,11 +144,7 @@ gallery: [
         </p>
         </div>
         <div class="diagram-card">
-          <img
-            src={`${import.meta.env.BASE_URL}projects/maslab/driving.gif`}
-            alt="Our robot autonomously driving toward a block."
-            loading="lazy"
-          />
+          <Clip src={`${import.meta.env.BASE_URL}projects/maslab/driving`} alt="Our robot autonomously driving toward a block." />
           <p class="diagram-caption">
           Testing autonomously driving towards a block using color segmentation and PID control.
           </p>
@@ -185,21 +184,13 @@ gallery: [
         Although the state machine was not fully complete, the robot performed well under competition conditions and ultimately placed second overall. Highlights from our runs are shown below.
         </p>
         <div class="diagram-card">
-          <img
-            src={`${import.meta.env.BASE_URL}projects/maslab/capture1.gif`}
-            alt="First block capture"
-            loading="lazy"
-          />
+          <Clip src={`${import.meta.env.BASE_URL}projects/maslab/capture1`} alt="First block capture" />
           <p class="diagram-caption">
             After knocking down the tower, the robot detected the block, funneled it into position, and secured it using the actuator.
           </p>
         </div>
         <div class="diagram-card">
-          <img
-            src={`${import.meta.env.BASE_URL}projects/maslab/capture2.gif`}
-            alt="2 blocks captured and stacked"
-            loading="lazy"
-          />
+          <Clip src={`${import.meta.env.BASE_URL}projects/maslab/capture2`} alt="2 blocks captured and stacked" />
           <p class="diagram-caption">
           After securing the first block, the robot lifted it to create clearance for stacking a second block.          </p>
         </div>

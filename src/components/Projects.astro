@@ -1,5 +1,6 @@
 ---
 import Simulation from "./Simulation.astro";
+import Clip from "./Clip.astro";
 import { projects } from "../data/spring.js";
 
 const cards = [
@@ -47,9 +48,11 @@ const cards = [
 <div class="grid">
   {cards.map(p => (
     <a class="card pub-card" href={`/projects/${p.slug}/`}>
-      {"image" in p
-        ? <img class="preview" src={`/projects/${p.slug}/${p.image}`} alt={p.alt} loading="lazy" decoding="async" />
-        : <Simulation project={p} />}
+      {!("image" in p)
+        ? <Simulation project={p} />
+        : p.image.endsWith(".gif")
+          ? <Clip class="preview" src={`/projects/${p.slug}/${p.image.slice(0, -4)}`} alt={p.alt} />
+          : <img class="preview" src={`/projects/${p.slug}/${p.image}`} alt={p.alt} loading="lazy" decoding="async" />}
       <div class="pub-body">
         <div class="meta">{p.label} · {p.year}</div>
         <h3>{p.title}</h3>
@@ -61,7 +64,7 @@ const cards = [
 </div>
 <style>
 .pub-card {display:flex; flex-direction:column}
-.preview {width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
+.preview, :global(video.preview) {width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
 .pub-body {display:flex; flex:1; flex-direction:column; align-items:flex-start}
 .meta {font-size:13px; font-weight:600; color:#475569; margin-bottom:6px}
 .pub-cta {margin-top:auto}

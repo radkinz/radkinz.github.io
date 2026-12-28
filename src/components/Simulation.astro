@@ -1,31 +1,16 @@
 ---
+import Clip from "./Clip.astro";
 const { project:p } = Astro.props;
 const src = "/simulations/" + p.slug;
 ---
 <div class={`sim-frame ${p.preserveAspect ? "contain" : ""}`}>
   {p.static
     ? <img src={src + ".jpg"} width="420" height="555" loading="lazy" decoding="async" alt={p.alt} />
-    : <video data-sim src={src + ".mp4"} poster={src + ".jpg"} width="576" height="324"
-        muted loop playsinline preload="none" role="img" aria-label={p.alt}></video>}
+    : <Clip src={src} alt={p.alt} width="576" height="324" />}
 </div>
-<script>
-  // Play each simulation only while it is on screen; respect reduced-motion (poster stays).
-  const videos = document.querySelectorAll<HTMLVideoElement>("video[data-sim]");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!still && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
-      }
-    }, { rootMargin: "200px" });
-    videos.forEach((v) => io.observe(v));
-  }
-</script>
 <style>
 .sim-frame { display:block; width:100%; aspect-ratio:16/9; overflow:hidden; background:#09121d }
-.sim-frame img, .sim-frame video { display:block; width:100%; height:100%; object-fit:cover }
+.sim-frame img, .sim-frame :global(video) { display:block; width:100%; height:100%; object-fit:cover }
 .sim-frame > img { object-fit:contain }
-.sim-frame.contain img, .sim-frame.contain video { object-fit:contain }
+.sim-frame.contain img, .sim-frame.contain :global(video) { object-fit:contain }
 </style>
