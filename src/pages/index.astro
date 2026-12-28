@@ -1,4 +1,5 @@
 ---
+import Projects from "../components/Projects.astro";
 import Layout from "../components/Layout.astro";
 import Headshot from "../components/Headshot.astro";
 import BotDivider from "../components/BotDivider.astro";
@@ -14,7 +15,7 @@ import BotDivider from "../components/BotDivider.astro";
       </p>
 
       <p class="sub">
-       Focused on building reliable autonomy across software, controls, and hardware.
+       I build mobile robots and write the software that helps them sense, move, and work with people.
       </p>
       <div class="cta">
         <a class="btn primary" href="#projects">See projects</a>
@@ -44,13 +45,13 @@ import BotDivider from "../components/BotDivider.astro";
 
       <div class="about-copy">
         <p>
-        I’m currently in my fourth year at MIT, where I research autonomy and human–robot collaboration. I enjoy building robust robotic systems that operate in the real world.
+        At MIT, I worked on robots that navigate, carry loads, and coordinate with people. My undergraduate thesis explored a deceptively simple question. When a target is out of reach, should the robot drive closer or extend its arm?
         </p>
-         <p>
-        My work spans software, controls, hardware design, and system integration. I’m especially interested in how learning-based methods can be incorporated into real-world systems, and how autonomy pipelines can account for environmental context, human intent, and real-world variability while remaining robust.
-         </p>
-          <p>
-        Outside the lab, I’m involved in my dorm’s government, and you can usually find me DJing, skating, or rock climbing.
+        <p>
+        I like following a problem from the control law to the hardware. I’ve built perception and control software for an autonomous bin retrieval robot and studied how cues in a person’s voice can guide a robot’s response.
+        </p>
+        <p>
+        Outside the lab, I DJ, skate, and climb. You can hear my latest tracks on <a class="link" href="https://soundcloud.com/radkinz/tracks">SoundCloud</a>.
         </p>
       </div>
     </div>
@@ -64,114 +65,7 @@ import BotDivider from "../components/BotDivider.astro";
   <section id="projects" class="panel">
     <h2>Projects</h2>
 
-    <div class="grid">
-      <a class="card pub-card" href="./projects/prosody-hri/">
-    <div class="pub-hero">
-      <img
-        src="./projects/prosody-hri/hero-1.png"
-        alt="Screenshot of the UI for the prosody-driven simulation experiment."
-        loading="lazy"
-        decoding="async"
-      />
-      <span class="pub-badge">LIDS</span>
-    </div>
-
-    <div class="pub-body">
-      <h3>Prosody-Aware HRI Research</h3>
-      <p class="pub-meta">
-        Research on using vocal hesitancy to improve human–robot collaboration,
-        combining real-time speech analysis, intervention logic, and stable robot control.
-      </p>
-      <div class="pub-cta">View Project</div>
-    </div>
-  </a>
-
-        <a class="card pub-card" href="./projects/lids-platform/">
-    <div class="pub-hero">
-      <img
-        src="./projects/lids-platform/Square.gif"
-        alt="Autonomous mobile robot platform on lab bench"
-        loading="lazy"
-        decoding="async"
-      />
-      <span class="pub-badge">LIDS</span>
-    </div>
-    <div class="pub-body">
-        <h3>Mobile Autonomy Platform</h3>
-        <p class="pub-meta">
-          Design and implementation of a mobile robot research platform, including
-          hardware integration, ROS2 autonomy, and a Flask-based control interface.
-        </p>
-          <div class="pub-cta">View Project</div>
-        </div>
-      </a>
-
-       <a class="card pub-card"  href="./projects/mobile-robot/">
-       <div class="pub-hero">
-        <img src="./projects/mobile-robot/binGrab.gif" alt="Mobile Robot in Action" loading="lazy" decoding="async" />
-        <span class="pub-badge">2.12</span>
-      </div>
-      <div class="pub-body">
-        <h3>Autonomous Bin Retrieval Robot</h3>
-        <p class="pub-meta">
-          Design and implementation of a mobile robot integrating perception,
-        localization, and control using high-level python code and low-level control via the ESP32 using PlatformIO.
-        </p>
-            <div class="pub-cta">View Project</div>
-            </div>
-    </a>
-
-      <a class="card pub-card" href="./projects/2017/">
-      <div class="pub-hero">
-        <img src="./projects/2017/2017-projectCard.gif" alt="Lobster Pot ROV" loading="lazy" decoding="async" />
-        <span class="pub-badge">2.017</span>
-      </div>
-       <div class="pub-body">
-        <h3>Lobster Pot Recovery ROV</h3>
-        <p class="pub-meta">
-          Design and deployment of an underwater robotic system for pot localization,
-          teleoperation, and mechanical recovery under real-world constraints.
-        </p>
-            <div class="pub-cta">View Project</div>
-            </div>
-      </a>
-
-    <a class="card pub-card"" href="./projects/maslab/">
-    <div class="pub-hero">
-        <img src="./projects/maslab/capture2.gif" alt="Maslab Robot in action" loading="lazy" decoding="async" />
-        <span class="pub-badge">MASLAB</span>
-      </div>
-     <div class="pub-body">
-    <h3>Autonomous Block Stacking Robot</h3>
-    <p class="pub-meta">
-      Team-built autonomous robot for MIT’s MASLAB competition, integrating perception,
-      state-machine autonomy, and manipulation under real-time constraints.
-    </p>
-    <div class="pub-cta">View Project</div>
-    </div>
-    
-  </a>
-
-  <a class="card pub-card" href="./projects/media-lab/">
-      <div class="pub-hero">
-        <img src="./projects/media-lab/hero-2.png" alt="User Study with Jibo" loading="lazy" decoding="async" />
-        <span class="pub-badge">Media Lab</span>
-      </div>
-      <div class="pub-body">
-    <h3>HRI User Studies with Social Robots</h3>
-    <p class="pub-meta">
-      Robotics-focused user study research in MIT’s Personal Robotics Group,
-      investigating interaction, storytelling, and affect using social robots,
-      with results published at HRI.
-    </p>
-    <div class="pub-cta">View Project</div>
-    </div>
-  </a>
-
-
-
-
-    </div>
+    <Projects />
   </section>
 
   <BotDivider variant="projects-contact" />
@@ -197,7 +91,7 @@ import BotDivider from "../components/BotDivider.astro";
     "Robotics Engineer",
     "Software Developer",
     "Controls + Systems Engineer",
-    "Undergraduate Researcher",
+    "Robotics Researcher",
     "Disc Jockey"
   ];
 

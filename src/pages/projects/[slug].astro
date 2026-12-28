@@ -1,0 +1,100 @@
+---
+import Layout from "../../components/Layout.astro";
+import Simulation from "../../components/Simulation.astro";
+import { projects } from "../../data/spring.js";
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const catalog = "https://libraries.mit.edu/search/?q=" + encodeURIComponent(project.paper.title);
+---
+<Layout title={`${project.title} — River Adkins`}>
+  <section class="panel project-page">
+    <a class="back" href="/#projects">← Back to projects</a>
+    <header class="project-header">
+      <h1 class="project-title">{project.title}</h1>
+      <p class="project-subtitle">{project.brief}</p>
+    </header>
+
+    <div class="project-top">
+      <div class="gallery">
+        <div class="feature-media">
+          <Simulation project={project} />
+        </div>
+        <div class:list={["original-figures", { paired: project.figures.some(f => f.images.length > 1) }]}>
+          {project.figures.map(figure => (
+            <figure>
+              <div class:list={["figure-images", { paired: figure.images.length > 1 }]}>
+                {figure.images.map(([name, alt]) => (
+                  <a href={`/figures/${name}.png`}>
+                    <img src={`/figures/${name}.png`} alt={alt} loading="lazy" />
+                  </a>
+                ))}
+              </div>
+              <figcaption>
+                {figure.page
+                  ? <a href={`/papers/${project.paper.file}#page=${figure.page}`}>{figure.label} ↗</a>
+                  : <strong>{figure.label}</strong>}
+                <span>{figure.note}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="caption">{project.caption}</p>
+      </div>
+
+      <aside class="project-card">
+        <h2 class="project-card-title">Project Info</h2>
+        <hr />
+        <p><strong>Category:</strong> {project.label}</p>
+        <p><strong>Project date:</strong> {project.year}</p>
+        <p><strong>Tools used:</strong> {project.tools}</p>
+        <p><strong>Collaborators:</strong> {project.area}</p>
+        <div class="project-links">
+          <a class="github-badge" href={`https://github.com/radkinz/${project.slug}`} target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+          <a class="github-badge" href={`/papers/${project.paper.file}`}>Read the full {project.paper.kind} PDF ({project.paper.pages} pages) ↗</a>
+          {project.presentation && <a class="github-badge" href={`/papers/${project.presentation.file}`}>View selected presentation slides ({project.presentation.pages} pages) ↗</a>}
+          {project.paper.kind === "thesis" && <a class="github-badge" href={catalog} target="_blank" rel="noopener noreferrer">Search MIT Libraries catalog ↗</a>}
+        </div>
+      </aside>
+    </div>
+
+    <article class="project-body">
+      <section>
+        <h2>Project Description</h2>
+        <p>{project.approach}</p>
+      </section>
+
+      <section class="project-section">
+        <h2>{project.paper.kind === "thesis" ? "Experiments and Results" : project.paper.kind === "report" ? "Study Results" : "Experiments and Results"}</h2>
+        <div class="callout"><strong>{project.paper.title}</strong><p>{project.finding}</p></div>
+        {project.paper.kind === "report" && <p>The report describes seven participants. Trust and task-load differences were not statistically significant. The figure shows group-level summaries only.</p>}
+      </section>
+
+      <section class="project-section">
+        <h2>Limitations</h2>
+        <p>{project.caveat}</p>
+      </section>
+
+      <section class="project-section">
+        <h2>My Contribution</h2>
+        <p>{project.area}: {project.approach}</p>
+      </section>
+    </article>
+  </section>
+</Layout>
+<style>
+.feature-media{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.feature-media :global(img){display:block;width:100%;height:auto}
+.feature-media :global(.sim-frame img){height:100%}
+.original-figures{display:grid;gap:14px;margin-top:14px}
+.original-figures figure{margin:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.figure-images{display:grid;gap:8px;padding:10px}
+.figure-images img{display:block;width:100%;height:auto}
+.figure-images.paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+.original-figures figcaption{display:grid;gap:5px;padding:12px 14px;color:var(--muted);font-size:14px}
+.original-figures figcaption a{color:var(--accent);font-weight:650}
+.caption{margin:10px 2px;color:var(--muted);font-size:14px}
+.project-links .github-badge{display:block;margin:10px 0}
+@media(max-width:620px){.figure-images.paired{grid-template-columns:1fr}}
+</style>

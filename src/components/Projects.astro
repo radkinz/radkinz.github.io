@@ -1,0 +1,68 @@
+---
+import Simulation from "./Simulation.astro";
+import { projects } from "../data/spring.js";
+
+const cards = [
+  {
+    slug: "mobile-robot", label: "MIT 2.12", year: 2025,
+    title: "Autonomous Bin Retrieval Robot",
+    image: "binGrab.gif", alt: "Mobile robot collecting a bin",
+    brief: "I combined vision, localization, and ESP32 motor control to help a mobile robot find and retrieve bins."
+  },
+  projects[0],
+  projects[1],
+  {
+    slug: "lids-platform", label: "LIDS", year: 2025,
+    title: "Mobile Autonomy Platform",
+    image: "Square.gif", alt: "Mobile research robot driving a square path",
+    brief: "I integrated the robot hardware, ROS 2 autonomy stack, and a Flask interface for running experiments."
+  },
+  {
+    slug: "maslab", label: "MASLAB", year: 2024,
+    title: "Autonomous Block Stacking Robot",
+    image: "capture2.gif", alt: "The MASLAB robot manipulating blocks",
+    brief: "Our team built a robot that could spot, collect, and stack blocks during MIT’s autonomous robotics competition."
+  },
+  projects[2],
+  {
+    slug: "2017", label: "MIT 2.017", year: 2025,
+    title: "Lobster Pot Recovery ROV",
+    image: "2017-projectCard.gif", alt: "Underwater robot during a retrieval test",
+    brief: "We designed and deployed a remotely operated underwater vehicle to locate and recover lobster pots."
+  },
+  {
+    slug: "prosody-hri", label: "LIDS", year: 2025,
+    title: "Prosody-Aware HRI Research",
+    image: "hero-1.png", alt: "Interface for the prosody experiment",
+    brief: "I studied how a robot could use hesitation in a person’s voice to decide when to intervene during a shared task."
+  },
+  {
+    slug: "media-lab", label: "MIT Media Lab", year: 2023,
+    title: "HRI User Studies with Social Robots",
+    image: "hero-2.png", alt: "Jibo in a storytelling study",
+    brief: "I worked on studies of storytelling and affect with social robots in MIT’s Personal Robotics Group. The results appeared at HRI 2025."
+  }
+];
+---
+<div class="grid">
+  {cards.map(p => (
+    <a class="card pub-card" href={`/projects/${p.slug}/`}>
+      {"image" in p
+        ? <img class="preview" src={`/projects/${p.slug}/${p.image}`} alt={p.alt} loading="lazy" decoding="async" />
+        : <Simulation project={p} />}
+      <div class="pub-body">
+        <div class="meta">{p.label} · {p.year}</div>
+        <h3>{p.title}</h3>
+        <p class="pub-meta">{p.brief}</p>
+        <div class="pub-cta">View Project</div>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+.pub-card {display:flex; flex-direction:column}
+.preview {width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
+.pub-body {display:flex; flex:1; flex-direction:column; align-items:flex-start}
+.meta {font-size:13px; font-weight:600; color:#475569; margin-bottom:6px}
+.pub-cta {margin-top:auto}
+</style>
