@@ -145,7 +145,7 @@ const project = {
 
       <!-- Study Design -->
       <section>
-        <h2>User Study Direction</h2>
+        <h2>Planned User Study</h2>
 
         <p>
             I designed this project around a controlled user study to test whether real-time detection
@@ -218,21 +218,22 @@ const project = {
           <p class="diagram-caption">
           Tracking of hesitancy-induced oscillations in the lateral direction. The contraction-based
             controller (dashed line) follows the perturbed reference closely, while the baseline controller (dotted
-            line) lags and fails to capture the oscillatory structure produced by prosodic hesitancy.
+            line) lags and fails to capture the oscillatory structure produced by prosodic hesitancy. This is a simulation of a
+            simplified robot, driven by a hesitancy score from recorded speech. It is not from a physical robot or a user study.
           </p>
         </div>
       </section>
 
       <!-- Future Work -->
       <section class="proj-section">
-        <h2 class="proj-h2">Where This Could Go</h2>
+        <h2 class="proj-h2">Where It Ended Up</h2>
         <p>
-          My work at LIDS ended in August 2026. The natural next step is testing the full system with people.
+          I built a prototype that turns speech into a hesitancy score, and designed a user study around it. I also wrote a class paper
+          on a controller for this kind of interaction. I left LIDS in August 2026 before running the study, so the hypotheses above are untested.
         </p>
         <p>
-          Longer term, this could extend toward prosody-aware autonomy: integrating richer prosodic states (confidence, urgency, sarcasm)
-          and designing robot behaviors that adapt in real time (clarify, slow down, re-plan, or ask follow-up questions) based on how
-          instructions are delivered.
+          If I picked it up again, I’d start with a small pilot to check whether hesitation in someone’s voice really predicts mistakes.
+          Everything else depends on that.
         </p>
       </section>
     </article>
