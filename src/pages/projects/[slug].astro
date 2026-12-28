@@ -53,7 +53,8 @@ const catalog = "https://libraries.mit.edu/search/?q=" + encodeURIComponent(proj
         <div class="project-links">
           <a class="github-badge" href={`https://github.com/radkinz/${project.slug}`} target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
           <a class="github-badge" href={`/papers/${project.paper.file}`}>Read the full {project.paper.kind} PDF ({project.paper.pages} pages) ↗</a>
-          {project.presentation && <a class="github-badge" href={`/papers/${project.presentation.file}`}>View selected presentation slides ({project.presentation.pages} pages) ↗</a>}
+          {project.presentation && <a class="github-badge" href={`/papers/${project.presentation.file}`}>View the full presentation ({project.presentation.pages} pages) ↗</a>}
+          {project.presentation?.note && <p>{project.presentation.note}</p>}
           {project.paper.kind === "thesis" && <a class="github-badge" href={catalog} target="_blank" rel="noopener noreferrer">Search MIT Libraries catalog ↗</a>}
         </div>
       </aside>

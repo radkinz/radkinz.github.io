@@ -49,7 +49,7 @@ export const projects = [
     tools: "Python · NumPy · MuJoCo",
     approach: "In our simulation, one robot followed a human operator’s commands while its partner mirrored the motion and corrected table tilt. I connected expression scores to the control loop, worked on mode switching and helped analyze paired trust and workload responses. Juan worked on expression sensing, logging and operator prompts.",
     paper: { kind: "report", file: "emotion-guided-co-manipulation.pdf", title: "Nonverbal Emotion-Guided Interaction for Human-Robot Co-Manipulation", pages: 7 },
-    presentation: { file: "emotion-guided-co-manipulation-slides.pdf", pages: 4 },
+    presentation: { file: "emotion-guided-co-manipulation-slides.pdf", pages: 12, note: "The slides show preliminary results from six participants. The final report covers seven and found no significant difference in trust or task load." },
     figures: [
       { images: [["hri-framework", "System diagram connecting joystick input and expression scores to the autonomous follower in MuJoCo."]], page: 2, label: "Figure 1 · System design", note: "The operator steers one robot. The second robot changes its feedback gains according to the selected mode." },
       { images: [["finish-rate", "Mean finish rate by controller for easy, medium and hard disturbances."]], page: 4, label: "Figure 3 · Task completion", note: "The emotion-aware controller had a higher mean finish rate on easy and medium trials. On hard trials, the baseline finished more often." },
