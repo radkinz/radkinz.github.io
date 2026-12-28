@@ -21,8 +21,8 @@ export const projects = [
   {
     slug: "nonlinear-load-transport",
     label: "MIT 2.152", year: 2026,
-    alt: "The mobile base and sliding payload rendered in MuJoCo as the robot drives right and out of view.",
-    caption: "Native MuJoCo render of the checked-in transport model, replaying recorded sliding-mode states. The camera holds its view while the robot drives through and out of frame.",
+    alt: "The mobile base and sliding payload rendered in MuJoCo as the robot drives forward and brakes. The camera follows the robot, and the red payload slides along the shelf.",
+    caption: "Native MuJoCo render of the checked-in transport model, replaying recorded sliding-mode states. The camera follows the robot so you can watch the payload shift as it brakes.",
     title: "Braking with a sliding payload",
     area: "MIT 2.152 · Nonlinear Control System Design",
     brief: "I compared four controllers to see whether better path tracking also keeps a moving load steady.",
