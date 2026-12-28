@@ -33,8 +33,8 @@ export const projects = [
       { images: [["braking", "Four controllers tracking a reference that stops at 1.6 metres."]], page: 12, label: "Figure 3 · Position tracking", note: "Braking begins at two seconds. The sliding-mode controller stays closest to the dashed reference and settles with the least overshoot." },
       { images: [["mass-sweep", "Tracking error increases for all four controllers as the payload increases from 10 to 40 kg."]], page: 15, label: "Figure 6 · Payload mass", note: "All four controllers accumulated more tracking error with heavier loads. Sliding mode had the lowest RMS error at each tested mass." }
     ],
-    finding: "Sliding mode cut tracking error by about 79% compared with my baseline PD controller, but most of that gap came from tuning. In a later check, a PD controller with higher gains matched it at the same peak force (0.051 m versus 0.054 m RMS error). In the original comparison, sliding mode also produced the largest peak payload shift, 15.53 cm versus 15.31 cm for baseline PD. Picking a controller on tracking alone would hide that tradeoff.",
-    caveat: "Peak shifts slightly exceeded the nominal travel in simulation. Each controller had its own gains. One braking trajectory cannot establish how the controllers will perform on a physical robot or with a different load.",
+    finding: "Sliding mode cut tracking error by about 79% compared with my first PD controller, but that gap came from the gains. When I tuned every controller the same way under the same 97 N force limit, sliding mode and PD were nearly tied. PD with gains matched to my original sliding mode also tracked about as well on other loads and paths. The payload reached its stop with every controller during braking, so peak shift didn’t separate them.",
+    caveat: "This is simulation only, with perfect measurements and no motor delay. The gains I tuned on one braking test failed on a faster one.",
     source: "metrics.py", accent: "#ffbb76"
   },
   {
