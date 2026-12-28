@@ -6,7 +6,6 @@ export function getStaticPaths() {
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
-const catalog = "https://libraries.mit.edu/search/?q=" + encodeURIComponent(project.paper.title);
 ---
 <Layout title={`${project.title} — River Adkins`}>
   <section class="panel project-page">
@@ -55,7 +54,6 @@ const catalog = "https://libraries.mit.edu/search/?q=" + encodeURIComponent(proj
           <a class="github-badge" href={`/papers/${project.paper.file}`}>Read the full {project.paper.kind} PDF ({project.paper.pages} pages) ↗</a>
           {project.presentation && <a class="github-badge" href={`/papers/${project.presentation.file}`}>View the full presentation ({project.presentation.pages} pages) ↗</a>}
           {project.presentation?.note && <p>{project.presentation.note}</p>}
-          {project.paper.kind === "thesis" && <a class="github-badge" href={catalog} target="_blank" rel="noopener noreferrer">Search MIT Libraries catalog ↗</a>}
         </div>
       </aside>
     </div>
