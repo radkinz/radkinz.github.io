@@ -99,12 +99,11 @@ const project = {
     </p>
 
     <p>
-        Reading the HRI and speech prosody literature revealed a gap in implementation on real robots and real user testing. I’ve been working to address
-        this gap through system building, simulation, and theory.
+        Reading the HRI and speech prosody literature revealed a gap in implementation on real robots and real user testing. I worked to address this gap through system building, simulation, and theory.
     </p>
 
     <p>
-        This past fall, I also took a graduate-level robotics course (2.165) which taught me some nonlinear control methods. I used the final
+        In Fall 2025, I also took a graduate-level robotics course (2.165) which taught me some nonlinear control methods. I used the final
         paper as an opportunity to connect that material directly to my research, resulting in a
         contractive controller that supports prosody-aware robot interaction.
     </p>
@@ -116,12 +115,12 @@ const project = {
 
         <p>
           Human–robot interaction isn’t only about what people say, but how they say it.
-          This research investigates whether real-time detection of vocal hesitancy can help a robot identify when a user
+          This research asked whether real-time detection of vocal hesitancy can help a robot identify when a user
           is likely to make an error, and intervene with lightweight clarifications at the right moment.
         </p>
 
         <p>
-          The core goal is to build an interaction loop where the robot becomes a better collaborator. It notices uncertainty,
+          The core goal was to build an interaction loop where the robot becomes a better collaborator. It notices uncertainty,
           asks for confirmation when it matters, and improves both task accuracy and user experience.
         </p>
       </section>
@@ -131,7 +130,7 @@ const project = {
         <h2>Research Objective</h2>
 
         <p>
-          This study evaluates whether hesitancy in speech can serve as a reliable signal of uncertainty during
+          The study was designed to test whether hesitancy in speech can serve as a reliable signal of uncertainty during
           sequential recall tasks, and whether a robot can use that signal to intervene with clarifying questions
           (like “Are you sure?”) to reduce errors and increase satisfaction.
         </p>
@@ -149,22 +148,19 @@ const project = {
         <h2>User Study Direction</h2>
 
         <p>
-            This project is evolving toward a controlled user study that evaluates whether real-time detection
+            I designed this project around a controlled user study to test whether real-time detection
             of vocal hesitancy can help a robot intervene at moments of uncertainty and improve collaboration.
-            Rather than treating speech errors after they occur, the goal is to detect uncertainty in real-time
-            and support the user before mistakes are made.
+            Rather than treating speech errors after they occur, the goal was to detect uncertainty in real time and support the user before mistakes are made.
         </p>
 
         <p>
-            Participants interact with a robot in both a simulated and a physical environment while completing
-            structured, multi-step tasks that place increasing demands on memory. As cognitive
+            In the planned design, participants interact with a robot in both a simulated and a physical environment while completing structured, multi-step tasks that place increasing demands on memory. As cognitive
             load rises, natural hesitancy emerges in speech, providing a signal for potential intervention.
         </p>
 
         <p>
             The robot compares three interaction strategies: no intervention, random clarification, and
-            hesitancy-triggered clarification. Performance and user preference will be evaluated to determine
-            whether prosody-aware intervention improves accuracy without becoming disruptive. The study is anticipated to occur this upcoming March.
+            hesitancy-triggered clarification. Performance and user preference would show whether prosody-aware intervention improves accuracy without becoming disruptive.
         </p>
         </section>
 
@@ -196,11 +192,11 @@ const project = {
         <div>
           <h2>My Role</h2>
           <p>
-            I’m building the end-to-end interaction system: the simulation environment (using Flask) for controlled trials, the real-time
-            audio + prosody pipeline, and the robot-side intervention logic that closes the loop during sequence recall. I am implementing all this on the mobile platform that I developed last spring.
+            I worked on the end-to-end interaction system: the simulation environment (using Flask) for controlled trials, the real-time
+            audio + prosody pipeline, and the robot-side intervention logic that closes the loop during sequence recall. It was designed for the mobile platform I developed in Spring 2025.
           </p>
           <p>
-            In parallel, I applied nonlinear control concepts from a graduate-level robotics course that I took this fall to build a stable motion baseline, so that variability from human interaction could be studied without being confounded by control instability.
+            In parallel, I applied nonlinear control concepts from a graduate-level robotics course to build a stable motion baseline, so that variability from human interaction could be studied without being confounded by control instability.
             For my final paper for the class, I wrote about this design which you can read <a
               class="link"
               href={`${BASE}projects/prosody-hri/2_165_Final_Paper.pdf`}
@@ -229,12 +225,12 @@ const project = {
 
       <!-- Future Work -->
       <section class="proj-section">
-        <h2 class="proj-h2">Future Work</h2>
+        <h2 class="proj-h2">Where This Could Go</h2>
         <p>
-          Next steps focus on finalizing the integrated system and conducting the user study.
+          My work at LIDS ended in August 2026. The natural next step is testing the full system with people.
         </p>
         <p>
-          Longer-term, this work extends toward prosody-aware autonomy: integrating richer prosodic states (confidence, urgency, sarcasm)
+          Longer term, this could extend toward prosody-aware autonomy: integrating richer prosodic states (confidence, urgency, sarcasm)
           and designing robot behaviors that adapt in real time (clarify, slow down, re-plan, or ask follow-up questions) based on how
           instructions are delivered.
         </p>

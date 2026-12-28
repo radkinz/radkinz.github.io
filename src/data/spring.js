@@ -3,7 +3,7 @@ export const projects = [
     slug: "mobile-manipulation-thesis",
     label: "Thesis", year: 2026,
     alt: "A MuJoCo quadruped reaches for a red ball over a gray, gridded lunar heightfield.",
-    caption: "MuJoCo replay of a reach starting at −0.20 m, shown in slow motion. I added my lunar heightfield for the render. The original run used a flat floor and Earth gravity. I reproduced a successful reach from three of four starts using a NumPy implementation of the policy. The 100-episode results below come from the original evaluation.",
+    caption: "MuJoCo replay of a reach starting at −0.20 m, shown in slow motion. I added my lunar heightfield for the render. The original run used a flat floor and Earth gravity. I reproduced a successful reach from three of four starts using a NumPy implementation of the policy. The results below come from the original evaluation.",
     title: "Coordinating a mobile base and arm",
     area: "MIT undergraduate thesis",
     brief: "When a target is just out of reach, how much should a robot drive and how much should it extend its arm?",
@@ -14,7 +14,7 @@ export const projects = [
       { images: [["reach-first", "Finger-to-target distance during a reach-first trial"], ["drive-first", "Finger-to-target distance during a drive-first trial"]], page: 35, label: "Thesis · Figure 6.1", note: "Both baseline strategies reduce the distance to the target. The dashed lines mark the start and end of the arm reach." },
       { images: [["arm-motion", "The drive-first curve climbs to nearly two units of cumulative arm motion while reach-first stays below half a unit."]], page: 37, label: "Thesis · Figure 6.3", note: "Driving closer left the arm with a longer path through joint space in this comparison." }
     ],
-    finding: "All 100 evaluation episodes kept the finger within 18 cm of the ball for five consecutive control steps. The mean final distance was 14.4 cm. The mean base share of the motion score was 4.6%, well below the 45% target (Table 6.1).",
+    finding: "The policy reached the ball from all four starting positions, keeping the finger within 18 cm for five consecutive control steps. I ran 100 evaluation episodes, but the policy and simulation are deterministic, so they repeat four distinct runs. The mean final distance was 14.4 cm. The mean base share of the motion score was 4.6%, well below the 45% target (Table 6.1).",
     caveat: "The score combines metres of base travel with changes in joint angles. Its value depends on the units and scaling. I commanded the base pose directly, so this experiment leaves traction, rough terrain and hardware performance open.",
     source: "evidence/episode_summary.csv", accent: "#70d4ef"
   },
@@ -33,7 +33,7 @@ export const projects = [
       { images: [["braking", "Four controllers tracking a reference that stops at 1.6 metres."]], page: 12, label: "Figure 3 · Position tracking", note: "Braking begins at two seconds. The sliding-mode controller stays closest to the dashed reference and settles with the least overshoot." },
       { images: [["mass-sweep", "Tracking error increases for all four controllers as the payload increases from 10 to 40 kg."]], page: 15, label: "Figure 6 · Payload mass", note: "All four controllers accumulated more tracking error with heavier loads. Sliding mode had the lowest RMS error at each tested mass." }
     ],
-    finding: "Sliding mode cut tracking error by about 79% compared with baseline PD. It also produced the largest peak payload shift, 15.53 cm versus 15.31 cm for baseline PD. Picking a controller on tracking alone would hide that tradeoff.",
+    finding: "Sliding mode cut tracking error by about 79% compared with my baseline PD controller, but most of that gap came from tuning. In a later check, a PD controller with higher gains matched it at the same peak force (0.051 m versus 0.054 m RMS error). In the original comparison, sliding mode also produced the largest peak payload shift, 15.53 cm versus 15.31 cm for baseline PD. Picking a controller on tracking alone would hide that tradeoff.",
     caveat: "Peak shifts slightly exceeded the nominal travel in simulation. Each controller had its own gains. One braking trajectory cannot establish how the controllers will perform on a physical robot or with a different load.",
     source: "metrics.py", accent: "#ffbb76"
   },
