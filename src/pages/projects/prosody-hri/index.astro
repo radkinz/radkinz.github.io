@@ -5,9 +5,9 @@ const BASE = import.meta.env.BASE_URL;
 // Edit these strings/paths later
 const project = {
   title: "Prosody-Aware Robot Intervention",
-  subtitle: "Detecting vocal hesitancy in real time to improve human–robot collaboration",
+  subtitle: "Using hesitation in speech to guide robot motion",
   date: "June 2025–August 2026",
-  category: "Human–Robot Interaction, Research, Controls, User Studies",
+  category: "Human–Robot Interaction, Research, Controls",
   tools: [
     "Python",
     "Flask",
@@ -39,6 +39,21 @@ const project = {
       <h1 class="project-title">{project.title}</h1>
       <p class="project-subtitle">{project.subtitle}</p>
     </header>
+
+    <section class="mere project-body">
+      <div>
+        <h2>What should a robot do when you sound unsure?</h2>
+        <p>I wanted to know whether a robot could use hesitation in someone’s voice to decide how to move. I built a controller that estimates hesitation from speech and adjusts how aggressively the robot responds.</p>
+        <p>In simulation, the robot oscillated less and settled faster after a disturbance. Under high uncertainty, the stability margin rose from about 0.21 with fixed settings to 0.52 with adaptive control.</p>
+        <p>I built the mobile robot at LIDS. Testing this controller on it and running the proposed human study are future work.</p>
+        <a class="btn" href={`${BASE}projects/prosody-hri/mere-2026.pdf`}>View MERE 2026 poster (PDF)</a>
+        <p class="credit">Exhibition poster by River Adkins, Ifueko Igbinedion and Sertac Karaman</p>
+      </div>
+      <figure>
+        <img src={`${BASE}projects/prosody-hri/mere-2026.jpg`} width="768" height="1024" alt="River Adkins beside poster 51 at MIT, with plots showing how the robot responds to uncertain commands." />
+        <figcaption>Presenting <em>Robust Control Under Uncertain Human Commands</em> at MIT’s Mechanical Engineering Research Exhibition, March 2026.</figcaption>
+      </figure>
+    </section>
 
     <!-- ===================== -->
     <!-- Top: Gallery + Info -->
@@ -109,25 +124,9 @@ const project = {
     </p>
     </section>
 
-      <!-- Overview -->
-      <section>
-        <h2>Project Overview</h2>
-
-        <p>
-          Human–robot interaction isn’t only about what people say, but how they say it.
-          This research asked whether real-time detection of vocal hesitancy can help a robot identify when a user
-          is likely to make an error, and intervene with lightweight clarifications at the right moment.
-        </p>
-
-        <p>
-          The core goal was to build an interaction loop where the robot becomes a better collaborator. It notices uncertainty,
-          asks for confirmation when it matters, and improves both task accuracy and user experience.
-        </p>
-      </section>
-
       <!-- Research Objective + Hypotheses -->
       <section>
-        <h2>Research Objective</h2>
+        <h2>Proposed Study and Hypotheses</h2>
 
         <p>
           The study was designed to test whether hesitancy in speech can serve as a reliable signal of uncertainty during
@@ -159,7 +158,7 @@ const project = {
         </p>
 
         <p>
-            The robot compares three interaction strategies: no intervention, random clarification, and
+            The robot would compare three interaction strategies: no intervention, random clarification, and
             hesitancy-triggered clarification. Performance and user preference would show whether prosody-aware intervention improves accuracy without becoming disruptive.
         </p>
         </section>
@@ -218,7 +217,7 @@ const project = {
 
       <!-- Future Work -->
       <section class="proj-section">
-        <h2 class="proj-h2">Where It Ended Up</h2>
+        <h2 class="proj-h2">Future Work</h2>
         <p>
           I built a prototype that turns speech into a hesitancy score, and designed a user study around it. I also wrote a class paper
           on a controller for this kind of interaction. I left LIDS in August 2026 before running the study, so the hypotheses above are untested.
@@ -328,3 +327,19 @@ const project = {
   videos.forEach(v => io.observe(v));
 })();
 </script>
+
+<style>
+  .mere.project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 35%);
+    align-items: center;
+    gap: 2rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .mere figure, .mere h2 { margin: 0; }
+  .mere img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .mere figcaption, .mere .credit { font-size: .86rem; line-height: 1.45; opacity: .8; margin: .65rem 0 0; }
+  @media (max-width: 760px) {
+    .mere.project-body { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  }
+</style>
